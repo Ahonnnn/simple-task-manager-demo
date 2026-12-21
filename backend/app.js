@@ -12,12 +12,13 @@ const tasks = [
 
 app.get("/", (req, res) => {
     res.json({
-        app: "Simple Task Manager API",
+        app: process.env.APP_NAME || "Simple Task Manager API",
         developer: "Phiong Herson",
         role: "Back-End Developer",
-        version: "2.0.0",
-        status: "Running",
-        message: "Auto-Deploy berhasil!"
+        version: process.env.APP_VERSION || "1.0.0",
+        environment: process.env.APP_ENV || "development",
+        debug: process.env.APP_DEBUG === "true",
+        status: "Running"
     });
 });
 
@@ -30,6 +31,16 @@ app.get("/api/about", (req, res) => {
         deployment: "Automatic Deployment"
     });
 });
+
+app.get("/api/config", (req, res) => {
+    res.json({
+        app_name: process.env.APP_NAME || "Simple Task Manager",
+        app_version: process.env.APP_VERSION || "1.0.0",
+        app_env: process.env.APP_ENV || "development",
+        app_debug: process.env.APP_DEBUG === "true"
+    });
+});
+
 
 app.get("/api/tasks", (req, res) => res.json(tasks));
 app.get("/health", (req, res) => {
