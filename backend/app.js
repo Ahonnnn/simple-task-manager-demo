@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const { Pool } = require("pg");
 const app = express();
+const fs = require("fs");
+
 app.use(cors());
 app.use(express.json());
 const PORT = process.env.PORT || 3000;
@@ -49,6 +51,37 @@ app.get("/api/config", (req, res) => {
         app_env: process.env.APP_ENV || "development",
         app_debug: process.env.APP_DEBUG === "true"
     });
+});
+
+app.get("/api/secret-status", (req, res) => {
+    try {
+        const fileContent = fs.readFileSync(
+            "/etc/secrets/config.json", "utf8"
+        );
+        const config = JSON.parse(fileContent);
+        const hasApiKey = typeof config.api_key === "string" &&
+            config.api_key.trim().length > 0;
+        if (!hasApiKey) {
+            return res.status(503).json({
+                status: "error",
+                message: "Secret configuration incomplete"
+            });
+        }
+        res.status(200).json({
+            status: "success",
+            message: "Secret file successfully loaded",
+            service: config.service,
+            notification_enabled: config.notification_enabled,
+            max_tasks: config.max_tasks,
+            api_key_available: hasApiKey
+        });
+    } catch (error) {
+        console.error("Failed to load secret configuration");
+        res.status(503).json({
+            status: "error",
+            message: "Secret file unavailable or invalid"
+        });
+    }
 });
 
 app.get("/api/tasks", async (req, res) => {
@@ -146,3 +179,5 @@ async function startServer() {
     }
 }
 startServer();
+
+
