@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { font: 16px system-ui; background: #eef2f6; color: #182c40; }
+main { max-width: 600px; margin: 40px auto; padding: 24px;
+       background: white; border-radius: 12px; }
+form, li { display: flex; gap: 10px; align-items: center; }
+input#title { flex: 1; min-width: 0; padding: 10px; }
+button { padding: 8px; cursor: pointer; }
+ul { padding: 0; list-style: none; }
+li { padding: 10px 0; border-bottom: 1px solid #ddd; }
+li span { flex: 1; overflow-wrap: anywhere; }
+.done { text-decoration: line-through; color: #667; }
