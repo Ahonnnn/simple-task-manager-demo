@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Task Manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Simple Task Manager</h1>
+    <p id="version">Frontend v1</p>
+    <form id="taskForm">
+      <input id="title" maxlength="150" required
+             placeholder="Tulis tugas" aria-label="Judul tugas">
+      <button>Tambah</button>
+    </form>
+    <p id="status" role="status"></p>
+    <ul id="tasks"></ul>
+  </main>
+</body>
+</html>
